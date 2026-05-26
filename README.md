@@ -2,40 +2,63 @@
 
 This application allows users to scan physical credit/debit cards and bank passbooks using OCR and extracts relevant details using custom parsing logic.
 
-## Features
-- **Card Scanner:** Scans credit/debit cards and extracts the Card Number, Expiry Date, and Card Holder Name. Masks the card number for security. Validates using Luhn Algorithm.
-- **Passbook Scanner:** Scans bank passbooks to extract Account Holder Name, Account Number, and IFSC Code.
-- Clean Architecture (Feature-first Flutter Bloc approach).
+## Overview
+Built as a Flutter mobile application, this project focuses on scanning and extracting structured data from physical cards and bank documents. The application leverages on-device Optical Character Recognition (OCR) to convert images into text and uses manual, custom parsing logic to extract required fields without relying on third-party parsing libraries.
 
-## Steps to run the project
+## Features
+
+### 1. Card Scanner
+- **Camera/Gallery Integration:** Capture or upload an image of a credit/debit card.
+- **Data Extraction:** Extracts the **Card Number**, **Expiry Date**, and **Card Holder Name** using custom regex and heuristics.
+- **Security:** Masks the card number in the UI (e.g., `XXXX XXXX XXXX 1234`).
+- **Validation:** Validates the extracted card number using a custom implementation of the **Luhn Algorithm**.
+
+### 2. Passbook / Bank Document Scanner
+- **Camera/Gallery Integration:** Capture or upload an image of a bank passbook.
+- **Data Extraction:** Extracts the **Account Holder Name**, **Account Number**, and **IFSC Code** using customized parsers and pattern matching.
+- **Masking:** Sensitive information like the Account Number and IFSC code are masked for security.
+
+### 3. Image Pre-processing
+- Added crop and rotate functionality before parsing to ensure better OCR accuracy and user control.
+
+### 4. Clean & Intuitive UI
+- Simple, modern, and clean interface.
+- Shows a preview of the scanned and cropped image.
+- Displays structured data clearly on the screen.
+- Handles error states gracefully (e.g., invalid scans, no data found).
+
+## Core Algorithms (Implemented Manually)
+- **Card Parser (`parseCard`):** Handles different card number formats, varying spacing, and detects multiple expiry date formats (like `12/25`, `12-25`, `1225`). Ignores invalid numbers.
+- **Passbook Parser (`parsePassbook`):** Navigates noisy text to extract the correct account number, detects IFSC patterns, and attempts to extract names based on context.
+- **Luhn Algorithm (`isValidCard`):** Validates the extracted card number mathematically.
+
+## Technical Details & Architecture
+- **Architecture:** Feature-first Clean Architecture using the Bloc pattern.
+- **State Management:** `flutter_bloc` using Cubit for state control.
+- **Dependency Injection:** `get_it` for locator and UseCase injection.
+- **Routing:** `go_router` for declarative navigation.
+- **OCR Engine:** `google_mlkit_text_recognition` for raw text extraction. No parsing library was used.
+- **Image Handling:** `image_picker` for capturing/uploading and `image_cropper` for cropping and rotating.
+- **Testing:** Unit tests have been written for core algorithms (`CardParser`, `PassbookParser`, and `Luhn Validator`) to ensure data accuracy.
+
+## Steps to Run the Project
 1. Ensure Flutter is installed and set up correctly. (SDK version: `^3.11.0-200.1.beta` or compatible).
-2. Run `flutter pub get` to fetch the dependencies.
-3. For iOS: Navigate to the `ios` directory and run `pod install` (if you plan to run on iOS). Ensure you add `NSCameraUsageDescription` and `NSPhotoLibraryUsageDescription` in `Info.plist` if needed by `image_picker`.
-4. Run the app on an emulator or physical device using:
+2. Clone the repository and navigate to the project root.
+3. Run `flutter pub get` to fetch dependencies.
+4. For iOS: Navigate to the `ios` directory and run `pod install`. Ensure you have the required camera and photo library usage descriptions in `Info.plist`.
+5. Run the app on an emulator or physical device using:
    ```bash
    flutter run
    ```
-5. To run the tests, execute:
-   ```bash
-   flutter test
-   ```
 
-## Libraries Used
-- **google_mlkit_text_recognition:** For on-device Optical Character Recognition (OCR) to extract raw text from images.
-- **image_picker:** To capture images using the device camera or select from the gallery.
-- **flutter_bloc:** For state management using the Cubit pattern.
-- **get_it:** For dependency injection.
-- **go_router:** For declarative navigation and routing.
-- **equatable:** For value-based state comparison in Bloc/Cubit.
+## Running Tests
+Unit tests cover the core parsing algorithms (Card, Passbook, and Luhn validation).
+To run the tests, execute:
+```bash
+flutter test
+```
 
-## Assumptions Made
-- The app uses `image_picker` to take photos instead of a live camera feed. This fulfills the "Open camera and scan" requirement while being stable across devices.
-- No backend API is used. All parsing is done locally on the device as per the prompt requirements.
-- The Luhn validation expects card numbers between 13 to 19 digits.
-- Custom parsers use heuristics to identify fields. e.g. IFSC code has a strict regex format (`^[A-Z]{4}0[A-Z0-9]{6}$`), while names are extracted based on capitalizations and context.
-- The assignment mentioned "Do not use backend services". Therefore, `dio` was not included even though the architectural guide mentioned it as standard.
-
-## What was skipped and why
-- **Complex UI Animations:** Skipped to focus on the core algorithms, state management, and project architecture within the time limit.
-- **Live Camera OCR (Streaming):** Skipped using the `camera` plugin with live frame analysis in favor of `image_picker` to ensure stability, handle noisy data better (capturing a still image is often clearer than a blurry moving frame), and to adhere to a 3-4 hours time constraint.
-- **Extensive UI Testing:** Focus was placed on domain logic tests (Card, Passbook, Luhn) which carry 40% weight, over widget tests which can be brittle without a fully finalized design.
+## Assumptions & Design Decisions
+- `image_picker` + `image_cropper` are used instead of a live camera stream. Capturing a still frame, cropping, and rotating yields significantly better results for OCR compared to analyzing blurry video frames.
+- No backend API is used; all text recognition and parsing happen on-device to adhere to the requirements.
+- Due to time constraints (3-4 hours limit), the focus was strictly on building robust algorithms, state management, and ensuring correct extraction of noisy data over complex UI animations.

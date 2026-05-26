@@ -1,0 +1,105 @@
+<USER_REQUEST>
+Overview
+Build a mobile application using Flutter that scans and extracts structured data from physical
+cards and bank passbooks using OCR and custom parsing logic.
+
+Time & Submission
+● Time Limit: 3–4 hours
+● Submission: GitHub repository with README
+● Platform: Flutter (Android mandatory, iOS optional)
+
+Objective
+The goal of this assignment is to evaluate your ability to:
+● Work with device camera
+● Integrate OCR
+● Process noisy text data
+● Implement custom parsing algorithms
+● Handle real-world edge cases
+
+Features to Build
+1. Card Scanner
+● Open camera and scan a credit/debit card
+● Extract the following details:
+○ Card Number
+○ Expiry Date
+○ Card Holder Name (if available)
+● Mask card number in UI (e.g., XXXX XXXX XXXX 1234)
+● Display extracted information clearly
+
+2. Passbook / Bank Document Scanner
+● Allow image upload or camera scan
+● Extract:
+○ Account Holder Name
+○ Account Number
+○ IFSC Code (if present)
+● Display structured data in UI
+
+Important Constraints
+● You may use OCR libraries (e.g., ML Kit, Tesseract)
+● You must NOT use any library for parsing extracted data
+● All parsing logic must be implemented manually
+
+Core Algorithms (Mandatory)
+1. Card Parser
+Function:
+CardDetails parseCard(String rawText)
+
+Requirements:
+● Handle different card number formats
+● Handle inconsistent spacing
+● Detect expiry formats (12/25, 12-25, 1225)
+● Ignore invalid numbers
+
+2. Passbook Parser
+Function:
+BankDetails parsePassbook(String rawText)
+
+Requirements:
+● Extract correct account number among multiple numbers
+● Detect IFSC pattern
+● Extract name from noisy text
+
+3. Luhn Algorithm (Mandatory)
+Function:
+bool isValidCard(String cardNumber)
+
+Requirements:
+● Validate card number using Luhn algorithm
+● Must be implemented manually
+
+UI Requirements
+● Simple and clean interface
+● Show:
+○ Scanned image preview
+○ Extracted data
+○ Error states (invalid scan, no data found)
+
+Testing Requirements
+● At least 1 test per algorithm:
+○ C
+<truncated 6458 bytes>
+Follow the UseCase pattern**: Do not write API calling logic directly inside a Cubit. Inject the UseCase via `locator`.
+5. **Handle URLs properly**: Use the extensions in `server_side_extension.dart` (e.g., `.imageurl`, `.baseUrl`) to properly format backend asset URLs.
+
+</USER_REQUEST>
+<ADDITIONAL_METADATA>
+The current local time is: 2026-05-25T20:16:18+05:30.
+
+The user's current state is as follows:
+Active Document: /Users/praweenkumar/Development/projects/flutter/ltapp/linkedtourist_flutter/lib/features/auth/store/app_store.dart (LANGUAGE_DART)
+Cursor is on line: 20
+Other open documents:
+- /Users/praweenkumar/Development/projects/flutter/ltapp/linkedtourist_flutter/lib/core/extensions/server_side_extension.dart (LANGUAGE_DART)
+- /Users/praweenkumar/Development/projects/flutter/ltapp/linkedtourist_flutter/lib/widgets/images/circular_profile_image_widget.dart (LANGUAGE_DART)
+- /Users/praweenkumar/Development/projects/flutter/ltapp/linkedtourist_flutter/lib/main_prod.dart (LANGUAGE_DART)
+- /Users/praweenkumar/Development/projects/flutter/ltapp/linkedtourist_flutter/lib/features/auth/store/app_store.dart (LANGUAGE_DART)
+- /Users/praweenkumar/Development/projects/flutter/ltapp/linkedtourist_flutter/lib/features/profile/screens/user_profile_screen.dart (LANGUAGE_DART)
+Running terminal commands:
+- mongod --replSet rs0 --dbpath /opt/homebrew/var/mongodb (in /Users/praweenkumar/Development/projects/goextravel/backend/goextravel-backend, running for 24h8m23s)
+- npm start
+ (in /Users/praweenkumar/Development/projects/goextravel/backend/goextravel-backend, running for 24h8m12s)
+- ngrok http http://localhost:8005 (in /Users/praweenkumar/Development/projects/goextravel/backend/goextravel-backend, running for 24h3m28s)
+</ADDITIONAL_METADATA>
+<USER_SETTINGS_CHANGE>
+The user changed setting `Model Selection` from None to Gemini 3.1 Pro (High). No need to comment on this change if the user doesn't ask about it. If reporting what model you are, please use a human readable name instead of the exact string.
+</USER_SETTINGS_CHANGE>
